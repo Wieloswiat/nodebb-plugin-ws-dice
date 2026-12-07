@@ -82,6 +82,9 @@ plugin.addTopicEvents = async function ({ types }) {
 };
 
 function renderUser(user) {
+	if (!user || !user.userslug) {
+		return '[[global:former-user]]';
+	}
 	return `${helpers.buildAvatar(user, '16px', true)} <a href="${relative_path}/user/${user.userslug}">${user.username}</a>`;
 }
 
